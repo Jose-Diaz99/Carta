@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi Princesa 🤍</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    overflow:hidden;
+}
+
+/* ⭐ Estrellas animadas */
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    opacity:0.7;
+    animation:twinkle 4s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:0.2;}
+    50%{opacity:1;}
+}
+
+/* 🎬 Contenedor */
+
+.container{
+    width:100%;
+    max-width:420px;
+    padding:30px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.screen{
+    display:none;
+    animation:fade 1.2s ease;
+}
+
+.screen.active{
+    display:block;
+}
+
+h1{
+    font-weight:500;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:16px;
+    line-height:1.6;
+    opacity:0.95;
+}
+
+button{
+    margin-top:30px;
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#203a43;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ⭐ Estrellas -->
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+<div class="screen active" id="screen1">
+    <h1>Hola mi amooor… 🤍</h1>
+    <p>
+        Antes de seguir…  
+        necesito que toques aquí.
+    </p>
+    <button onclick="start()">✨</button>
+</div>
+
+<div class="screen" id="screen2">
+    <h1>Mmm… 😌</h1>
+    <p>
+        ¿Creo que esperabas la sorpresa verdad? Tendras que continuar…
+    </p>
+    <button onclick="next(3)">Sigue</button>
+</div>
+
+<div class="screen" id="screen3">
+    <h1>Ana, princesa linda 🤍</h1>
+    <p>
+        Hay algo que quiero decirte…  
+        No tuve mucho tiempo pero aun asi no quería que fuera muy simple.
+    </p>
+    <button onclick="next(4)">🤍</button>
+</div>
+
+<div class="screen" id="screen4">
+    <p>
+        Desde que llegaste a mi vida, todo se siente distinto.  
+        Más tranquilo. Más bonito.  
+        Más real.
+    </p>
+    <button onclick="next(5)">Continúa</button>
+</div>
+
+<div class="screen" id="screen5">
+    <p>
+        No importa dónde estemos…  
+        si estoy contigo, estoy exactamente  
+        donde quiero estar.
+    </p>
+    <button onclick="next(6)">✨</button>
+</div>
+
+<div class="screen" id="screen6">
+    <h1>Así que dime…</h1>
+    <p style="font-size:20px;">
+        ¿Quieres ser mi Valentine este 14? 💌
+    </p>
+    <button onclick="next(7)">Sí 😌</button>
+</div>
+
+<div class="screen" id="screen7">
+    <h1>Sabía que sí 🤍</h1>
+    <p>
+        Gracias por existir.  
+        Gracias por elegirme.  
+        Gracias por ser tú, te amo con toda mi alma.
+    </p>
+</div>
+
+</div>
+
+<!-- 🎵 Música -->
+<audio id="music">
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* ⭐ Crear estrellas */
+
+for(let i=0;i<80;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"%";
+    star.style.left=Math.random()*100+"%";
+    star.style.animationDelay=Math.random()*4+"s";
+    document.getElementById("stars").appendChild(star);
+}
+
+/* 🎬 Pantallas */
+
+function next(num){
+    var screens=document.getElementsByClassName("screen");
+    for(var i=0;i<screens.length;i++){
+        screens[i].classList.remove("active");
+    }
+    document.getElementById("screen"+num).classList.add("active");
+}
+
+/* 🎵 Iniciar experiencia */
+
+function start(){
+    document.getElementById("music").play();
+    next(2);
+}
+
+</script>
+
+</body>
+</html>
